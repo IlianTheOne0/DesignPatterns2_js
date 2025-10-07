@@ -2,9 +2,11 @@ import House from "./house.js";
 
 import Light from "./devices/light.js";
 import Door from "./devices/door.js";
+import AudioSpeaker from "./devices/audioSpeaker.js";
 
 import RemoteControl from "./remoteControl.js";
-import {  LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand } from "./commands.js";
+import { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand, AudioSpeakerOnCommand, AudioSpeakerOffCommand } from "./commands.js";
+import SmartHomeFacade from "./facade.js";
 
 const myHouse1 = new House();
 const myHouse2 = new House();
@@ -30,3 +32,22 @@ remote.pressButton(doorLockCmd);
 remote.pressButton(doorUnlockCmd);
 
 console.log("Devices in myHouse1:", myHouse1.getDevices().map(device => device.constructor.name + '#' + device.id));
+
+const smartHome = new SmartHomeFacade(myHouse1, remote);
+
+console.log("\nLeaving home:");
+smartHome.leaveHome();
+
+console.log("\nArriving home:");
+smartHome.arriveHome();
+
+const audioSpeaker1 = new AudioSpeaker();
+myHouse1.addDevice(audioSpeaker1);
+
+console.log("\nDevices in myHouse1 after adding AudioSpeaker:", myHouse1.getDevices().map(device => device.constructor.name + '#' + device.id));
+
+console.log("\nLeaving home:");
+smartHome.leaveHome();
+
+console.log("\nArriving home:");
+smartHome.arriveHome();

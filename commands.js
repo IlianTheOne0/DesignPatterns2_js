@@ -1,5 +1,6 @@
 import Light from './devices/light.js';
 import Door from './devices/door.js';
+import AudioSpeaker from './devices/audioSpeaker.js';
 
 class Command
 {
@@ -41,4 +42,18 @@ class DoorUnlockCommand extends Command
 	execute() { this.device.unlock(); }
 }
 
-export { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand };
+class AudioSpeakerOnCommand extends Command
+{
+	constructor(device) { if (!(device instanceof AudioSpeaker)) { throw new Error('Invalid device'); } super(device); }
+	
+	execute() { this.device.turnOn(); }
+}
+
+class AudioSpeakerOffCommand extends Command
+{
+	constructor(device) { if (!(device instanceof AudioSpeaker)) { throw new Error('Invalid device'); } super(device); }
+
+	execute() { this.device.turnOff(); }
+}
+
+export { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand, AudioSpeakerOnCommand, AudioSpeakerOffCommand };
