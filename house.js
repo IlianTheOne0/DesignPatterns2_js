@@ -11,6 +11,9 @@ class House
 		this.#users = [];
 		this.#devices = [];
 	}
+
+	addDevice(device) { this.#devices.push(device); }
+	getDevices() { return [...this.#devices]; }
 }
 
 export default House;
