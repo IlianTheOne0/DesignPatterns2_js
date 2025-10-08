@@ -4,6 +4,7 @@ import User from "./user.js";
 import Light from "./devices/light.js";
 import Door from "./devices/door.js";
 import AudioSpeaker from "./devices/audioSpeaker.js";
+import TemperatureSensor from "./devices/tempretureSensor.js";
 
 import RemoteControl from "./remoteControl.js";
 import { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand, AudioSpeakerOnCommand, AudioSpeakerOffCommand } from "./commands.js";
@@ -12,6 +13,9 @@ import SmartHomeFacade from "./facade.js";
 import { EcoMode, ComfortMode, HeatingSystem } from "./strategy.js";
 
 import chat from "./mediator.js";
+
+import Observer from "./observer.js";
+import Temperature from "./dataUnits/temperature.js";
 
 const light1 = new Light();
 const door1 = new Door();
@@ -68,3 +72,10 @@ heatingSystem.executeStrategy();
 
 heatingSystem.setStrategy(new ComfortMode());
 heatingSystem.executeStrategy();
+
+const tempSensor = new TemperatureSensor();
+tempSensor.subscribe(heatingSystem);
+
+console.log();
+tempSensor.setTemperature(new Temperature(22));
+tempSensor.setTemperature(new Temperature(18));
