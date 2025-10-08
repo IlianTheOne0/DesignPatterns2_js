@@ -9,6 +9,8 @@ import RemoteControl from "./remoteControl.js";
 import { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand, AudioSpeakerOnCommand, AudioSpeakerOffCommand } from "./commands.js";
 import SmartHomeFacade from "./facade.js";
 
+import { EcoMode, ComfortMode, HeatingSystem } from "./strategy.js";
+
 import chat from "./mediator.js";
 
 const light1 = new Light();
@@ -58,3 +60,11 @@ house.addUser(new User('Alice'));
 console.log("\nUsers in house:", house.getUsers().map(user => user.name));
 chat.send('Hello everyone!', house.getUser(0));
 chat.send('Hi, John!', house.getUser(1), house.getUser(0));
+
+const heatingSystem = new HeatingSystem();
+console.log();
+heatingSystem.setStrategy(new EcoMode());
+heatingSystem.executeStrategy();
+
+heatingSystem.setStrategy(new ComfortMode());
+heatingSystem.executeStrategy();
