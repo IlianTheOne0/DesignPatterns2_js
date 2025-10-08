@@ -14,8 +14,9 @@ import { EcoMode, ComfortMode, HeatingSystem } from "./strategy.js";
 
 import chat from "./mediator.js";
 
-import Observer from "./observer.js";
 import Temperature from "./dataUnits/temperature.js";
+
+import lightHandler from "./proxy.js";
 
 const light1 = new Light();
 const door1 = new Door();
@@ -79,3 +80,11 @@ tempSensor.subscribe(heatingSystem);
 console.log();
 tempSensor.setTemperature(new Temperature(22));
 tempSensor.setTemperature(new Temperature(18));
+
+const proxyLight = lightHandler(light1, house);
+console.log("\nUsing proxy light:");
+proxyLight.turnOn();
+door1.unlock();
+proxyLight.turnOff(); 
+door1.lock();
+proxyLight.turnOff();
