@@ -1,6 +1,7 @@
 import house from "./house.js";
 import User from "./user.js";
 
+import OldLight from "./devices/oldLight.js";
 import Light from "./devices/light.js";
 import Door from "./devices/door.js";
 import AudioSpeaker from "./devices/audioSpeaker.js";
@@ -19,6 +20,7 @@ import Temperature from "./dataUnits/temperature.js";
 import lightHandler from "./proxy.js";
 
 import logDecorator from "./decorator.js";
+import OldLightAdapter from "./adapter.js";
 
 const light1 = new Light();
 const door1 = new Door();
@@ -97,3 +99,11 @@ door1.unlock();
 proxyLight.turnOff();
 door1.lock();
 proxyLight.turnOff();
+
+const oldLight = new OldLight();
+house.addDevice(oldLight);
+const adaptedOldLight = new OldLightAdapter(oldLight);
+
+console.log("\nUsing adapted old light:");
+adaptedOldLight.turnOn();
+adaptedOldLight.turnOff();
