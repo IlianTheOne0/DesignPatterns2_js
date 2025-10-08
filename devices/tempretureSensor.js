@@ -17,6 +17,7 @@ class TemperatureSensor extends Device
 		console.log(`TemperatureSensor ${this.id} detected temperature: ${temperature.temperature}°C`);
 		this.notify(temperature);
 	}
+	readTemperature() { return (Math.random() * 35).toFixed(2); }
 }
 
 export default TemperatureSensor;

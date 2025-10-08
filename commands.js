@@ -1,6 +1,9 @@
 import Light from './devices/light.js';
 import Door from './devices/door.js';
 import AudioSpeaker from './devices/audioSpeaker.js';
+import TemperatureSensor from './devices/tempretureSensor.js';
+
+import OldLightAdapter from './adapter.js';
 
 class Command
 {
@@ -56,4 +59,26 @@ class AudioSpeakerOffCommand extends Command
 	execute() { this.device.turnOff(); }
 }
 
-export { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand, AudioSpeakerOnCommand, AudioSpeakerOffCommand };
+class TemperatureSensorCommand extends Command
+{
+	constructor(device) { if (!(device instanceof TemperatureSensor)) { throw new Error('Invalid device'); } super(device); }
+
+	execute() { console.log(`Temperature: ${this.device.readTemperature()}°C`); }
+}
+
+class OldLightOnCommand extends Command
+{
+	constructor(device) { if (!(device instanceof OldLightAdapter)) { throw new Error('Invalid device'); } super(device); }
+
+	execute() { this.device.turnOn(); }
+}
+
+class OldLightOffCommand extends Command
+{
+	constructor(device) { if (!(device instanceof OldLightAdapter)) { throw new Error('Invalid device'); } super(device); }
+
+	execute() { this.device.turnOff(); }
+}
+
+
+export { LightOnCommand, LightOffCommand, DoorLockCommand, DoorUnlockCommand, AudioSpeakerOnCommand, AudioSpeakerOffCommand, TemperatureSensorCommand, OldLightOnCommand, OldLightOffCommand };
