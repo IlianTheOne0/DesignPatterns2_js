@@ -1,3 +1,5 @@
+import chat from './mediator.js';
+
 class House
 {
 	#users;
@@ -14,6 +16,10 @@ class House
 
 	addDevice(device) { this.#devices.push(device); }
 	getDevices() { return [...this.#devices]; }
+
+	addUser(user) { this.#users.push(user); chat.registerUser(user); }
+	getUsers() { return [...this.#users]; }
+	getUser(id) { return this.#users.find(user => user.id === id); }
 }
 
-export default House;
+export default new House();
