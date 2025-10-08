@@ -18,11 +18,23 @@ import Temperature from "./dataUnits/temperature.js";
 
 import lightHandler from "./proxy.js";
 
+import logDecorator from "./decorator.js";
+
 const light1 = new Light();
 const door1 = new Door();
 
+const lightOn = logDecorator(light1.turnOn.bind(light1));
+const lightOff = logDecorator(light1.turnOff.bind(light1));
+const doorLock = logDecorator(door1.lock.bind(door1));
+const doorUnlock = logDecorator(door1.unlock.bind(door1));
+
 house.addDevice(light1);
 house.addDevice(door1);
+
+lightOn();
+lightOff();
+doorUnlock();
+doorLock();
 
 const remote = new RemoteControl();
 
@@ -57,7 +69,6 @@ smartHome.leaveHome();
 console.log("\nArriving home:");
 smartHome.arriveHome();
 
-console.log();
 house.addUser(new User('John'));
 house.addUser(new User('Jane'));
 house.addUser(new User('Alice'));
@@ -66,18 +77,16 @@ console.log("\nUsers in house:", house.getUsers().map(user => user.name));
 chat.send('Hello everyone!', house.getUser(0));
 chat.send('Hi, John!', house.getUser(1), house.getUser(0));
 
+console.log("\nHeating system:");
 const heatingSystem = new HeatingSystem();
-console.log();
 heatingSystem.setStrategy(new EcoMode());
 heatingSystem.executeStrategy();
-
 heatingSystem.setStrategy(new ComfortMode());
 heatingSystem.executeStrategy();
 
 const tempSensor = new TemperatureSensor();
 tempSensor.subscribe(heatingSystem);
 
-console.log();
 tempSensor.setTemperature(new Temperature(22));
 tempSensor.setTemperature(new Temperature(18));
 
@@ -85,6 +94,6 @@ const proxyLight = lightHandler(light1, house);
 console.log("\nUsing proxy light:");
 proxyLight.turnOn();
 door1.unlock();
-proxyLight.turnOff(); 
+proxyLight.turnOff();
 door1.lock();
 proxyLight.turnOff();
